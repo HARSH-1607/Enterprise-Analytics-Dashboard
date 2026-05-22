@@ -1,0 +1,179 @@
+<div class="app-container">
+  <!-- Mobile Sidebar Backdrop Overlay -->
+  @if (isMobileSidebarOpen()) {
+    <div class="mobile-overlay-backdrop" (click)="closeMobileSidebar()"></div>
+  }
+
+  <!-- Left Sidebar Shell (Glassmorphic) -->
+  <aside class="sidebar-aside" [class.collapsed]="isSidebarCollapsed()" [class.mobile-open]="isMobileSidebarOpen()">
+    <div class="sidebar-brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="22" height="22" stroke-width="2.5">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+        </svg>
+      </div>
+      <span class="brand-text">Harsh Vault</span>
+    </div>
+
+    <!-- Navigation links -->
+    <nav class="sidebar-nav">
+      <a 
+        routerLink="/dashboard" 
+        routerLinkActive="active" 
+        class="nav-link"
+        (click)="closeMobileSidebar()"
+      >
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="18" height="18" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9" rx="1" />
+            <rect x="14" y="3" width="7" height="5" rx="1" />
+            <rect x="14" y="12" width="7" height="9" rx="1" />
+            <rect x="3" y="16" width="7" height="5" rx="1" />
+          </svg>
+        </div>
+        <span class="link-label">Dashboard</span>
+      </a>
+
+      <a 
+        routerLink="/logs" 
+        routerLinkActive="active" 
+        class="nav-link"
+        (click)="closeMobileSidebar()"
+      >
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="18" height="18" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <span class="link-label">Audit Logs</span>
+      </a>
+
+      <a 
+        routerLink="/settings" 
+        routerLinkActive="active" 
+        class="nav-link"
+        (click)="closeMobileSidebar()"
+      >
+        <div class="link-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="18" height="18" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <span class="link-label">Settings</span>
+      </a>
+    </nav>
+
+    <!-- Sidebar Admin Footer Profile -->
+    <div class="sidebar-footer">
+      <div class="footer-profile">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" class="profile-img" alt="Administrator avatar" />
+        <div class="profile-details-text">
+          <span class="profile-name-text">Harsh</span>
+          <span class="profile-role-text">Super Admin</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right shell wrapper -->
+  <div class="main-content" [style.padding-left]="isSidebarCollapsed() ? 'var(--sidebar-width-collapsed)' : 'var(--sidebar-width)'">
+    
+    <!-- Top Global Header (Glassmorphic) -->
+    <header class="header-navbar">
+      <div class="header-left-group">
+        <!-- Hamburgers for Mobile -->
+        <button class="mobile-hamburger-btn" (click)="toggleMobileSidebar()" aria-label="Toggle Mobile Sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="20" height="20" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <!-- Sidebar Collapse Toggle for Desktop -->
+        <button class="desktop-sidebar-toggle-btn" (click)="toggleSidebar()" aria-label="Toggle Sidebar Dimensions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="18" height="18" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <!-- Inline quick health monitors -->
+        <div class="header-metrics-bar">
+          <div class="header-metric">
+            <span class="met-label">CPU:</span>
+            <strong class="met-val" [ngClass]="telemetry.cpuLoad() > 70 ? 'col-danger' : 'col-success'">{{ telemetry.cpuLoad() }}%</strong>
+          </div>
+          <div class="header-metric">
+            <span class="met-label">MEM:</span>
+            <strong class="met-val col-primary">{{ telemetry.memoryUsage() }}%</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action items right side -->
+      <div class="header-right-group">
+        <!-- Static Search Entry -->
+        <div class="header-search-bar">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="14" height="14" class="hdr-search-icon">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input type="text" placeholder="Quick search..." class="hdr-search-input" />
+        </div>
+
+        <!-- Notification Bell Dropdown -->
+        <div class="notification-bell-wrapper">
+          <button class="bell-btn" (click)="toggleNotifications()" aria-label="Toggle Notifications Dropdown">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="20" height="20" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+            @if (telemetry.toasts().length > 0) {
+              <span class="bell-alert-dot"></span>
+            }
+          </button>
+
+          <!-- Glassmorphic Notifications Dropdown List Panel -->
+          @if (isNotificationOpen()) {
+            <div class="bell-dropdown-list glass-card glow-card-indigo">
+              <div class="drop-header">
+                <span>Recent System Events</span>
+                <span class="badge badge-success font-xs">{{ telemetry.toasts().length }} Alerts</span>
+              </div>
+              <div class="drop-body">
+                @for (toast of telemetry.toasts(); track toast.id) {
+                  <div class="drop-item">
+                    <span class="drop-icon">{{ getCategoryIcon(toast.title) }}</span>
+                    <div class="drop-details">
+                      <div class="drop-item-header">
+                        <span class="drop-title">{{ toast.title }}</span>
+                        <span class="drop-time">{{ formatTime(toast.timestamp) }}</span>
+                      </div>
+                      <p class="drop-desc">{{ toast.message }}</p>
+                    </div>
+                  </div>
+                } @empty {
+                  <div class="drop-empty">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" width="28" height="28" class="drop-empty-icon">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>No Anomaly Events Tracked</span>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="user-avatar-badge">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" class="user-img" alt="User face avatar" />
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Router Outlet Wrapper -->
+    <main class="page-content-wrapper">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+
+  <!-- Global Alert Container -->
+  <app-notification-toast></app-notification-toast>
+</div>
